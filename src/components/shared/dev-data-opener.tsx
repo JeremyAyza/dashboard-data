@@ -1,5 +1,5 @@
 import { Button } from '../ui/button'
-import { Eye } from 'lucide-react'
+import { FileJson, } from 'lucide-react'
 import { useDevViewerStore } from '@/app/stores/dev-view-store'
 
 export const DevDataOpener = ({ data, className }: any) => {
@@ -11,7 +11,7 @@ export const DevDataOpener = ({ data, className }: any) => {
 			size={'icon'}
 			onClick={() => openViewer(data)}
 		>
-			<Eye />
+			<FileJson size={20} />
 		</Button>
 	)
 }

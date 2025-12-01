@@ -6,9 +6,9 @@ import {
 } from 'recharts'
 
 const CustomizedContent = (props: any) => {
-	const { x, y, width, height, name, size } = props
+	const { x, y, width, height, name, value } = props
 
-	if (width < 40 || height < 40 || !size) return null
+	if (width < 40 || height < 40 || !value) return null
 
 	return (
 		<g>
@@ -42,34 +42,48 @@ const CustomizedContent = (props: any) => {
 					fontSize={10}
 					opacity={0.8}
 				>
-					{size?.toLocaleString()}
+					{value?.toLocaleString()}
 				</text>
 			)}
 		</g>
 	)
 }
+
+const CustomTooltip = ({ active, payload, formatter }: any) => {
+	if (active && payload && payload.length) {
+		const data = payload[0].payload
+		return (
+			<div className="rounded-md border bg-popover px-3 py-2 text-popover-foreground shadow-sm">
+				<p className="text-sm font-medium">{data.name}</p>
+				<p className="text-xs text-muted-foreground">
+					{formatter ? formatter(data.value, data.name) : data.value?.toLocaleString()}
+				</p>
+			</div>
+		)
+	}
+	return null
+}
+
 interface TreemapProps {
 	data: TreemapPoint[]
+	dataKey: string
 	formatter?: (value: number, name: string) => string
+	className?: string
 }
-export function Treemap({ data = [], formatter }: TreemapProps) {
+
+export function Treemap({ data = [], dataKey, formatter, className }: TreemapProps) {
 	return (
-		<div className="h-[400px] w-full">
+		<div className={`h-[400px] w-full ${className || ''}`}>
 			<ResponsiveContainer width="100%" height="100%">
 				<RechartsTreemap
 					data={data}
-					dataKey="size"
+					dataKey={dataKey}
 					stroke="var(--background)"
 					fill="var(--chart-1)"
 					content={<CustomizedContent />}
 				>
 					<Tooltip
-						contentStyle={{
-							backgroundColor: 'var(--card)',
-							border: '1px solid var(--border)',
-							borderRadius: '6px'
-						}}
-						formatter={formatter}
+						content={<CustomTooltip formatter={formatter} />}
 					/>
 				</RechartsTreemap>
 			</ResponsiveContainer>

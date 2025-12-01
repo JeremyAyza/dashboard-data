@@ -20,7 +20,7 @@ export function GlobalComputeMapChart() {
 	return (
 		<Treemap
 			data={data.treemapData}
-			dataKeys={[{ key: 'size', name: 'Compute Power' }]}
+			dataKey="size"
 			className="h-[300px]"
 		/>
 	)

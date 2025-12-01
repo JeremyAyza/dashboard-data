@@ -3,12 +3,9 @@
 import { CardChartDashboard } from '../components/card-chart-dashboard'
 import { GeographicAnalysisGrid } from '../../../components/shared/geographic-analysis-grid'
 import { InteractiveDistrictMap } from '../../../components/shared/interactive-district-map'
-import { FilterBar } from '../components/filter-bar'
 import { AIActivityChart } from '../components/general-overview/ai-activity-chart'
-import { StatsAIActivity } from '../components/general-overview/stats-ai-activity'
 import { EnergyConsumptionChart } from '../components/general-overview/energy-consumption-chart'
 import { TopModelsList } from '../components/general-overview/top-models-list'
-import { CarbonEmissionsChart } from '../components/general-overview/carbon-emissions-chart'
 import { EthicsTrendChart } from '../components/innovation/ethics-trend-chart'
 import { EthicalRadarChart } from '../components/innovation/ethical-radar-chart'
 import { ActiveModelsTable } from '../components/innovation/active-models-table'
@@ -17,7 +14,6 @@ import {
 	globalAIActivityResponse,
 	energyConsumptionResponse,
 	topPerformingModelsResponse,
-	carbonEmissionsResponse,
 	ethicsScoreTrendResponse,
 	ethicalComplianceRadarResponse,
 	activeModelsTableResponse,
@@ -28,13 +24,12 @@ export function AIActivityPage() {
 	return (
 		<div className="space-y-6">
 			{/* Filters */}
-			<FilterBar />
+
 
 			{/* Key Metrics */}
-			<StatsAIActivity />
 
 			{/* Top Row - 3 Column Dense Layout */}
-			<div className="grid gap-6 lg:grid-cols-3">
+			<div className="grid gap-6 lg:grid-cols-2">
 				<CardChartDashboard
 					title="Ethics Score Evolution"
 					description="Safety, Bias & Fairness Trends"
@@ -51,13 +46,13 @@ export function AIActivityPage() {
 					<ModelUsageChart />
 				</CardChartDashboard>
 
-				<CardChartDashboard
+				{/* <CardChartDashboard
 					title="Carbon Emissions"
 					description="Real-time CO2 Tracking"
 					data={carbonEmissionsResponse}
 				>
-					<CarbonEmissionsChart />
-				</CardChartDashboard>
+					<CarbonEmissionsChart /> */}
+				{/* </CardChartDashboard> */}
 			</div>
 
 			{/* Middle Section - 2 Column with Radar */}

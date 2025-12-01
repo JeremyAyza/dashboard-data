@@ -21,7 +21,6 @@ export function EthicalRadarChart() {
 		<RadarChart
 			data={data.data}
 			dataKeys={data.dataKeys}
-			indexKey="subject"
 			className="h-[300px]"
 		/>
 	)

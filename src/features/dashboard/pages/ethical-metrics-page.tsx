@@ -1,11 +1,9 @@
 'use client'
 
-import { FilterBar } from '@/features/dashboard/components/filter-bar'
 import { CardChartDashboard } from '../components/card-chart-dashboard'
 import { ModelUsageChart } from '../components/ethical-metrics/model-usage-chart'
 import { ResourceEfficiencyChart } from '../components/ethical-metrics/resource-efficiency-chart'
 import { IncidentLogsTable } from '../components/ethical-metrics/incident-logs-table'
-import { StatsEthicalMetrics } from '../components/ethical-metrics/stats-ethical-metrics'
 import { EthicsTrendChart } from '../components/innovation/ethics-trend-chart'
 import { EthicalRadarChart } from '../components/innovation/ethical-radar-chart'
 import { AIActivityChart } from '../components/general-overview/ai-activity-chart'
@@ -27,10 +25,9 @@ export function EthicalMetricsPage() {
 	return (
 		<div className="space-y-6">
 			{/* Filters */}
-			<FilterBar />
+
 
 			{/* Key Metrics */}
-			<StatsEthicalMetrics />
 
 			{/* Top Row - Radar First (Different Pattern) */}
 			<div className="grid gap-6 lg:grid-cols-5">

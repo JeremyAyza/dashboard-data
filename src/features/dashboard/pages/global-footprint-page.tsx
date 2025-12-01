@@ -1,11 +1,9 @@
 'use client'
 
-import { FilterBar } from '@/features/dashboard/components/filter-bar'
 import { CardChartDashboard } from '../components/card-chart-dashboard'
 import { GeographicAnalysisGrid } from '../../../components/shared/geographic-analysis-grid'
 import { InteractiveDistrictMap } from '../../../components/shared/interactive-district-map'
 import { GlobalComputeMapChart } from '../components/global-footprint/global-compute-map-chart'
-import { StatsGlobalFootprint } from '../components/global-footprint/stats-global-footprint'
 import { EnergyConsumptionChart } from '../components/general-overview/energy-consumption-chart'
 import { CarbonEmissionsChart } from '../components/general-overview/carbon-emissions-chart'
 import { EthicalRadarChart } from '../components/innovation/ethical-radar-chart'
@@ -26,10 +24,9 @@ export function GlobalFootprintPage() {
 	return (
 		<div className="space-y-6">
 			{/* Filters */}
-			<FilterBar />
+
 
 			{/* Key Metrics */}
-			<StatsGlobalFootprint />
 
 			{/* Map First - Different From Others */}
 			<div className="grid gap-6 lg:grid-cols-5">

@@ -40,7 +40,10 @@ export const CardChartDashboard = ({
 
 			{/* Dev Data Opener */}
 			<div className="relative w-full">
-				<DevDataOpener data={data} className="absolute right-4 top-4 z-10" />
+				{
+					data &&
+					<DevDataOpener data={data} className="absolute right-4 top-4 z-10 rounded-full" />
+				}
 			</div>
 
 			{/* Header */}

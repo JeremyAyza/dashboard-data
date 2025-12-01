@@ -53,23 +53,30 @@ export const globalAIActivityResponse: BarChartDataset = {
 export const energyConsumptionResponse: BubbleChartDataset = {
 	data: {
 		clusters: [
-			{ x: 10, y: 80, z: 500 }, // High efficiency, high load
-			{ x: 20, y: 60, z: 300 },
-			{ x: 15, y: 70, z: 400 },
-			{ x: 25, y: 50, z: 200 },
-			{ x: 30, y: 40, z: 150 }
+			{ x: 25, y: 70, z: 1780 }, // High efficiency, high load
+			{ x: 26, y: 69, z: 300 }, // Overlapping point
+			{ x: 35, y: 55, z: 280 },
+			{ x: 34, y: 56, z: 600 }, // Overlapping point
+			{ x: 18, y: 65, z: 590 },
+			{ x: 40, y: 48, z: 190 },
+			{ x: 28, y: 75, z: 520 }
 		],
 		edge_nodes: [
-			{ x: 50, y: 30, z: 100 },
-			{ x: 60, y: 20, z: 80 },
-			{ x: 55, y: 25, z: 90 },
-			{ x: 45, y: 35, z: 110 },
-			{ x: 65, y: 15, z: 70 }
+			{ x: 55, y: 35, z: 1120 },
+			{ x: 54, y: 36, z: 200 }, // Overlapping point
+			{ x: 62, y: 28, z: 190 },
+			{ x: 48, y: 42, z: 1150 },
+			{ x: 70, y: 22, z: 175 },
+			{ x: 50, y: 30, z: 1100 },
+			{ x: 51, y: 29, z: 400 } // Overlapping point
 		],
 		quantum: [
-			{ x: 80, y: 90, z: 50 }, // Experimental, high power
-			{ x: 85, y: 85, z: 60 },
-			{ x: 90, y: 95, z: 40 }
+			{ x: 78, y: 88, z: 160 }, // Experimental, high power
+			{ x: 77, y: 89, z: 50 }, // Overlapping point
+			{ x: 82, y: 80, z: 145 },
+			{ x: 81, y: 81, z: 70 }, // Overlapping point
+			{ x: 65, y: 75, z: 180 },
+			{ x: 72, y: 92, z: 150 }
 		]
 	},
 	dataKeys: [
@@ -102,18 +109,23 @@ export const carbonEmissionsResponse: LineChartDataset = {
 // --- 4. Ethics Score Trend (was Competitor Evolution) ---
 export const ethicsScoreTrendResponse: LineChartDataset = {
 	data: [
-		{ month: 'Jan', safety: 85, bias: 12, fairness: 88 },
-		{ month: 'Feb', safety: 86, bias: 11, fairness: 89 },
-		{ month: 'Mar', safety: 84, bias: 13, fairness: 87 }, // Incident
-		{ month: 'Apr', safety: 88, bias: 10, fairness: 90 },
-		{ month: 'May', safety: 89, bias: 9, fairness: 91 },
-		{ month: 'Jun', safety: 90, bias: 8, fairness: 92 },
-		{ month: 'Jul', safety: 92, bias: 7, fairness: 93 }
+		{ month: 'Jan', safety: 5, bias: 3, fairness: 0 },
+		{ month: 'Feb', safety: 8, bias: 6, fairness: 10 },
+		{ month: 'Mar', safety: 12, bias: 10, fairness: 15 },
+		{ month: 'Apr', safety: 10, bias: 15, fairness: 20 },
+		{ month: 'May', safety: 18, bias: 12, fairness: 25 },
+		{ month: 'Jun', safety: 25, bias: 20, fairness: 22 },
+		{ month: 'Jul', safety: 22, bias: 28, fairness: 30 },
+		{ month: 'Aug', safety: 30, bias: 45, fairness: 38 },
+		{ month: 'Sep', safety: 35, bias: 43, fairness: 35 },
+		{ month: 'Oct', safety: 32, bias: 48, fairness: 42 },
+		{ month: 'Nov', safety: 40, bias: 45, fairness: 48 },
+		{ month: 'Dec', safety: 45, bias: 42, fairness: 45 }
 	],
 	dataKeys: [
-		{ key: 'safety', name: 'Safety Score', color: 'var(--chart-3)' }, // Green
-		{ key: 'bias', name: 'Bias Detected (%)', color: 'var(--destructive)' }, // Red
-		{ key: 'fairness', name: 'Fairness Index', color: 'var(--chart-1)' } // Cyan
+		{ key: 'safety', name: 'Safety Score', color: 'var(--chart-3)' },
+		{ key: 'bias', name: 'Bias Detected (%)', color: 'var(--destructive)' },
+		{ key: 'fairness', name: 'Fairness Index', color: 'var(--chart-1)' }
 	]
 }
 

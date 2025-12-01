@@ -23,8 +23,6 @@ export function ResourceEfficiencyChart() {
 				<h4 className="text-sm font-medium text-muted-foreground">Real Usage</h4>
 				<DonutChart
 					data={data.real.data}
-					category="value"
-					index="name"
 					className="h-[250px]"
 				/>
 			</div>
@@ -32,8 +30,6 @@ export function ResourceEfficiencyChart() {
 				<h4 className="text-sm font-medium text-muted-foreground">Target</h4>
 				<DonutChart
 					data={data.objective.data}
-					category="value"
-					index="name"
 					className="h-[250px]"
 				/>
 			</div>

@@ -13,7 +13,6 @@ import {
 	DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { useState } from 'react'
-import { Input } from '@/components/ui/input'
 
 // Sample data structure
 interface AIModel {
@@ -150,7 +149,7 @@ export function DataExplorerPage() {
 		},
 		{
 			id: 'actions',
-			cell: ({ row }) => {
+			cell: () => {
 				return (
 					<DropdownMenu>
 						<DropdownMenuTrigger asChild>
@@ -220,15 +219,6 @@ export function DataExplorerPage() {
 				</CardChartDashboard>
 			</div>
 
-			{/* Global Search */}
-			<div className="flex items-center gap-4">
-				<Input
-					placeholder="Search models, providers, types..."
-					value={globalFilter}
-					onChange={(e) => setGlobalFilter(e.target.value)}
-					className="max-w-md bg-card/50 border-primary/20 focus:border-primary/50"
-				/>
-			</div>
 
 			{/* Main DataTable */}
 			<CardChartDashboard
@@ -236,10 +226,10 @@ export function DataExplorerPage() {
 				description="Sortable, paginated view of all AI models in the system"
 			>
 				<DataTable
+					onSearchChange={setGlobalFilter}
+					searchValue={globalFilter}
 					columns={columns}
 					data={sampleData}
-					globalFilter={globalFilter}
-					onGlobalFilterChange={setGlobalFilter}
 				/>
 			</CardChartDashboard>
 		</div>
